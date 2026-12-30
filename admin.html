@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>관리자 대시보드 · 동탄맘 키즈무너에디션3</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #F4F6FA;
+      font-family: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", -apple-system, sans-serif;
+      color: #1D1D1F;
+      letter-spacing: -0.02em;
+      padding-bottom: 60px;
+    }
+
+    /* PIN GATE */
+    .pin-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .pin-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 36px 28px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(20, 25, 45, 0.08);
+    }
+    .pin-badge {
+      display: inline-block;
+      background: #FFF0F7;
+      color: #FF1E8E;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .pin-card h1 { font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+    .pin-card p { font-size: 14px; color: #6B7280; margin-bottom: 22px; }
+    .pin-input {
+      width: 100%;
+      height: 50px;
+      border: 1.5px solid #DCE2EC;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.3em;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .pin-input:focus { border-color: #FF1E8E; }
+    .pin-btn {
+      width: 100%;
+      height: 50px;
+      border: none;
+      border-radius: 12px;
+      background: #FF1E8E;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pin-err { color: #E03131; font-size: 13px; font-weight: 700; margin-top: 10px; min-height: 18px; }
+
+    /* DASHBOARD */
+    .dash { display: none; max-width: 1080px; margin: 0 auto; padding: 24px 16px; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .topbar h1 { font-size: 22px; font-weight: 900; }
+    .topbar .sub { font-size: 13px; color: #6B7280; margin-top: 4px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid #DCE2EC;
+      background: #FFFFFF;
+      color: #23191D;
+      cursor: pointer;
+    }
+    .btn.primary { background: #FF1E8E; border-color: #FF1E8E; color: #FFFFFF; }
+    .btn.green { background: #03C75A; border-color: #03C75A; color: #FFFFFF; }
+
+    /* KPI GRID */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+    .kpi-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 20px 18px;
+      border: 1px solid #EAEEF5;
+      box-shadow: 0 4px 14px rgba(20, 25, 45, 0.03);
+    }
+    .kpi-label { font-size: 13px; font-weight: 700; color: #6B7280; margin-bottom: 10px; }
+    .kpi-val { font-size: 30px; font-weight: 900; color: #1D1D1F; line-height: 1.1; }
+    .kpi-val.pink { color: #FF1E8E; }
+    .kpi-val.green { color: #03A94D; }
+    .kpi-val.amber { color: #C98200; }
+    .kpi-sub { font-size: 13px; font-weight: 700; color: #6B7280; margin-top: 8px; }
+    .ctr-pill {
+      display: inline-block;
+      background: #FFF0F7;
+      color: #E6007E;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+    .ctr-pill.green { background: #EBFBEE; color: #087F5B; }
+    .ctr-pill.amber { background: #FFF9DB; color: #B86E00; }
+
+    /* PANEL */
+    .panel {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 22px 20px;
+      border: 1px solid #EAEEF5;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(20, 25, 45, 0.03);
+    }
+    .panel h2 { font-size: 17px; font-weight: 900; margin-bottom: 14px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    th {
+      text-align: left;
+      padding: 11px 10px;
+      background: #F8F9FC;
+      color: #555C66;
+      font-weight: 800;
+      border-bottom: 1.5px solid #E5E9F0;
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #F0F2F6;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    td.num, th.num { text-align: right; }
+    .pct { font-size: 12px; color: #7C8492; font-weight: 700; margin-left: 4px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 820px) {
+      .two-col { grid-template-columns: 1.35fr 1fr; }
+    }
+
+    .bar-row { margin-bottom: 14px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .bar-track { height: 10px; background: #F1F3F8; border-radius: 999px; overflow: hidden; display: flex; }
+    .bar-fill-book { background: #FF1E8E; height: 100%; }
+    .bar-fill-map { background: #03C75A; height: 100%; }
+    .legend { display: flex; gap: 14px; font-size: 12px; font-weight: 700; color: #6B7280; margin-bottom: 14px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+
+    .tag-ev {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .tag-pv { background: #EEF2FF; color: #3B5BDB; }
+    .tag-book { background: #FFF0F7; color: #E6007E; }
+    .tag-map { background: #EBFBEE; color: #087F5B; }
+    .tag-kakao { background: #FFF9DB; color: #B86E00; }
+
+    .empty { text-align: center; color: #8B92A0; padding: 28px 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- PIN GATE -->
+  <div id="pinGate" class="pin-gate">
+    <div class="pin-card">
+      <div class="pin-badge">ADMIN ONLY</div>
+      <h1>동탄맘 키즈폰3 관리자</h1>
+      <p>일자별 접속·예약·지도·카톡 클릭 현황</p>
+      <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" />
+      <button id="pinBtn" class="pin-btn">대시보드 열기</button>
+      <div id="pinErr" class="pin-err"></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dash" class="dash">
+    <div class="topbar">
+      <div>
+        <h1>📊 동탄맘 키즈무너에디션3 접속·클릭 현황</h1>
+        <div id="updatedAt" class="sub">불러오는 중...</div>
+      </div>
+      <div class="actions">
+        <button id="refreshBtn" class="btn primary">🔄 새로고침</button>
+        <a id="sheetLink" class="btn green" href="#" target="_blank" rel="noopener">📄 구글 시트 원본</a>
+        <a class="btn" href="./" target="_blank" rel="noopener">🔗 랜딩페이지 보기</a>
+      </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">총 접속 (PV) / 순방문 (UV)</div>
+        <div id="kpiPv" class="kpi-val">-</div>
+        <div id="kpiDevice" class="kpi-sub">모바일 - · PC -</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">네이버 예약 클릭</div>
+        <div id="kpiBook" class="kpi-val pink">-</div>
+        <div class="kpi-sub">클릭률 <span id="kpiBookCtr" class="ctr-pill">0%</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">매장 지도 클릭</div>
+        <div id="kpiMap" class="kpi-val green">-</div>
+        <div class="kpi-sub">클릭률 <span id="kpiMapCtr" class="ctr-pill green">0%</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">카카오톡 입장하기 클릭</div>
+        <div id="kpiKakao" class="kpi-val amber">-</div>
+        <div class="kpi-sub">클릭률 <span id="kpiKakaoCtr" class="ctr-pill amber">0%</span></div>
+      </div>
+    </div>
+
+    <!-- DAILY TABLE -->
+    <div class="panel">
+      <h2>📅 일자별 접속 및 클릭률 현황</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>일자</th>
+              <th class="num">접속(PV)</th>
+              <th class="num">순방문(UV)</th>
+              <th class="num">네이버 예약 (CTR)</th>
+              <th class="num">매장 지도 (CTR)</th>
+              <th class="num">카카오톡 입장 (CTR)</th>
+            </tr>
+          </thead>
+          <tbody id="dailyBody">
+            <tr><td colspan="6" class="empty">데이터를 불러오는 중입니다...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- STORE BREAKDOWN & REFERRERS -->
+    <div class="two-col">
+      <div class="panel">
+        <h2>📍 동탄 4개 매장별 클릭 현황</h2>
+        <div class="legend">
+          <span><span class="dot" style="background:#FF1E8E;"></span>네이버 예약</span>
+          <span><span class="dot" style="background:#03C75A;"></span>네이버 지도</span>
+        </div>
+        <div id="storeBars"></div>
+      </div>
+
+      <div class="panel">
+        <h2>🌐 유입 경로별 접속 (PV)</h2>
+        <div id="refList"></div>
+      </div>
+    </div>
+
+    <!-- RECENT LOGS -->
+    <div class="panel">
+      <h2>🕒 최근 실시간 활동 로그 (최신 40건)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>시각 (KST)</th>
+              <th>구분</th>
+              <th>대상 매장 / 항목</th>
+              <th>기기</th>
+              <th>유입경로</th>
+            </tr>
+          </thead>
+          <tbody id="recentBody">
+            <tr><td colspan="5" class="empty">로그가 없습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "__TRACK_API_URL__";
+    let currentPin = sessionStorage.getItem("dt_admin_pin") || "";
+
+    const EV_LABEL = {
+      page_view: ['접속(PV)', 'tag-pv'],
+      naver_booking: ['네이버 예약', 'tag-book'],
+      naver_map: ['매장 지도', 'tag-map'],
+      kakao_click: ['카카오톡 입장', 'tag-kakao']
+    };
+
+    async function loadStats(pin) {
+      if (!API_URL || API_URL.startsWith('__')) {
+        if (pin !== '2738') throw new Error('비밀번호가 일치하지 않습니다.');
+        return {
+          ok: true,
+          updated_at: 'Apps Script 웹 앱 URL 연결 대기 중 (미리보기)',
+          sheet_url: 'https://docs.google.com/spreadsheets/d/1LxAee8TnO3vjeXBX644VW8I5WePXYk0dt2y38h1wJSg/edit',
+          total: { pv: 0, uv: 0, booking: 0, map: 0, kakao: 0, booking_ctr: 0, map_ctr: 0, kakao_ctr: 0, mobile_pv: 0, pc_pv: 0 },
+          daily: [],
+          stores: [
+            { name: 'LG유플러스 오산동 동탄역점', booking: 0, map: 0 },
+            { name: 'LG유플러스 반송동 동탄북광장점', booking: 0, map: 0 },
+            { name: 'LG유플러스 영천동 동탄2신도시점', booking: 0, map: 0 },
+            { name: 'LG유플러스 반송동 나루마을점', booking: 0, map: 0 }
+          ],
+          referrers: [],
+          recent: []
+        };
+      }
+      const url = `${API_URL}?action=stats&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!data.ok) {
+        if (data.error === 'INVALID_PIN') throw new Error('비밀번호가 일치하지 않습니다.');
+        throw new Error(data.error || '데이터 조회 실패');
+      }
+      return data;
+    }
+
+    function render(data) {
+      document.getElementById('pinGate').style.display = 'none';
+      document.getElementById('dash').style.display = 'block';
+      document.getElementById('updatedAt').textContent = `마지막 업데이트: ${data.updated_at} (KST)`;
+      if (data.sheet_url) document.getElementById('sheetLink').href = data.sheet_url;
+
+      const t = data.total;
+      document.getElementById('kpiPv').textContent = `${t.pv.toLocaleString()} / ${t.uv.toLocaleString()}`;
+      document.getElementById('kpiDevice').textContent = `모바일 ${t.mobile_pv.toLocaleString()} · PC ${t.pc_pv.toLocaleString()}`;
+      document.getElementById('kpiBook').textContent = `${t.booking.toLocaleString()}회`;
+      document.getElementById('kpiBookCtr').textContent = `${t.booking_ctr}%`;
+      document.getElementById('kpiMap').textContent = `${t.map.toLocaleString()}회`;
+      document.getElementById('kpiMapCtr').textContent = `${t.map_ctr}%`;
+      document.getElementById('kpiKakao').textContent = `${t.kakao.toLocaleString()}회`;
+      document.getElementById('kpiKakaoCtr').textContent = `${t.kakao_ctr}%`;
+
+      // Daily table
+      const dBody = document.getElementById('dailyBody');
+      if (!data.daily.length) {
+        dBody.innerHTML = '<tr><td colspan="6" class="empty">아직 집계된 접속 기록이 없습니다.</td></tr>';
+      } else {
+        dBody.innerHTML = data.daily.map(r => `
+          <tr>
+            <td><strong>${r.date}</strong></td>
+            <td class="num">${r.pv.toLocaleString()}</td>
+            <td class="num">${r.uv.toLocaleString()}</td>
+            <td class="num">${r.booking.toLocaleString()}<span class="pct">(${r.booking_ctr}%)</span></td>
+            <td class="num">${r.map.toLocaleString()}<span class="pct">(${r.map_ctr}%)</span></td>
+            <td class="num">${r.kakao.toLocaleString()}<span class="pct">(${r.kakao_ctr}%)</span></td>
+          </tr>
+        `).join('');
+      }
+
+      // Store bars
+      const maxStore = Math.max(1, ...data.stores.map(s => s.booking + s.map));
+      document.getElementById('storeBars').innerHTML = data.stores.map(s => {
+        const bW = ((s.booking / maxStore) * 100).toFixed(1);
+        const mW = ((s.map / maxStore) * 100).toFixed(1);
+        return `
+          <div class="bar-row">
+            <div class="bar-head">
+              <span>${s.name.replace('LG유플러스 ', '')}</span>
+              <span>예약 ${s.booking} · 지도 ${s.map}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill-book" style="width:${bW}%"></div>
+              <div class="bar-fill-map" style="width:${mW}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Referrers
+      const rWrap = document.getElementById('refList');
+      if (!data.referrers.length) {
+        rWrap.innerHTML = '<div class="empty">아직 유입 데이터가 없습니다.</div>';
+      } else {
+        rWrap.innerHTML = data.referrers.map(r => `
+          <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #F0F2F6; font-size:14px;">
+            <span style="font-weight:700;">${r.name}</span>
+            <span style="font-weight:800; color:#FF1E8E;">${r.count.toLocaleString()}회</span>
+          </div>
+        `).join('');
+      }
+
+      // Recent logs
+      const recBody = document.getElementById('recentBody');
+      if (!data.recent.length) {
+        recBody.innerHTML = '<tr><td colspan="5" class="empty">기록이 없습니다.</td></tr>';
+      } else {
+        recBody.innerHTML = data.recent.map(r => {
+          const [lbl, cls] = EV_LABEL[r.event] || [r.event, 'tag-pv'];
+          return `
+            <tr>
+              <td>${r.ts}</td>
+              <td><span class="tag-ev ${cls}">${lbl}</span></td>
+              <td>${r.target || '-'}</td>
+              <td>${r.device === 'mobile' ? '모바일' : 'PC'}</td>
+              <td>${r.ref || '-'}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    async function tryLogin(pin) {
+      const errEl = document.getElementById('pinErr');
+      errEl.textContent = '';
+      try {
+        const data = await loadStats(pin);
+        currentPin = pin;
+        sessionStorage.setItem('dt_admin_pin', pin);
+        render(data);
+      } catch (e) {
+        errEl.textContent = e.message;
+      }
+    }
+
+    document.getElementById('pinBtn').addEventListener('click', () => {
+      tryLogin(document.getElementById('pinInput').value.trim());
+    });
+    document.getElementById('pinInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') tryLogin(document.getElementById('pinInput').value.trim());
+    });
+    document.getElementById('refreshBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('refreshBtn');
+      btn.textContent = '불러오는 중...';
+      try { render(await loadStats(currentPin)); } finally { btn.textContent = '🔄 새로고침'; }
+    });
+
+    if (currentPin) tryLogin(currentPin);
+  </script>
+</body>
+</html>

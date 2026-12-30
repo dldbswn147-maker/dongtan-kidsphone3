@@ -18,8 +18,10 @@
       color: #23191D;
       -webkit-font-smoothing: antialiased;
       letter-spacing: -0.02em;
+      overflow-x: hidden;
     }
     .page-wrap {
+      width: 100%;
       max-width: 720px;
       margin: 0 auto;
       background: #FFFFFF;
@@ -30,14 +32,13 @@
 
     /* CAFE-STYLE TOP POST HEADER */
     .post-header {
-      padding: 20px 20px 18px;
+      padding: 20px 18px 18px;
       border-bottom: 1px solid #ECEEF2;
       background: #FFFFFF;
     }
     .post-category {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       font-size: 13px;
       font-weight: 800;
       color: #FF1E8E;
@@ -47,98 +48,99 @@
       margin-bottom: 10px;
     }
     .post-title {
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 800;
       line-height: 1.46;
       color: #1D1D1F;
       word-break: keep-all;
+      overflow-wrap: break-word;
       margin-bottom: 12px;
     }
     .post-meta {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-size: 13px;
       color: #767C86;
     }
-    .post-meta .author {
-      font-weight: 700;
-      color: #363C45;
-    }
+    .post-meta .author { font-weight: 700; color: #363C45; }
 
     /* FULL-WIDTH RESPONSIVE IMAGES */
-    .img-block {
-      width: 100%;
-      display: block;
-      height: auto;
-    }
+    .img-block { width: 100%; display: block; height: auto; }
 
     /* CLICKABLE CTA BUTTON IMAGE */
     .cta-section {
       padding: 24px 16px 12px;
       background: #FFFFFF;
     }
-    .cta-link {
+    .cta-btn-img {
       display: block;
+      width: 100%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
       transition: transform 0.15s ease, opacity 0.15s ease;
-      text-decoration: none;
     }
-    .cta-link:active {
-      transform: scale(0.985);
-      opacity: 0.92;
-    }
+    .cta-btn-img:active { transform: scale(0.985); opacity: 0.92; }
 
-    /* STORE MAP CARDS */
+    /* STORE MAP + BOOKING CARDS */
     .store-list-wrap {
       background: #FAF8FC;
-      padding: 8px 18px 24px;
+      padding: 8px 16px 26px;
     }
     .store-grid {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
     .store-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
       background: #FFFFFF;
-      border: 1px solid #ECE7F2;
-      border-radius: 14px;
-      padding: 14px 16px;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .store-card:hover {
-      border-color: #FF1E8E;
-      box-shadow: 0 4px 14px rgba(255, 30, 142, 0.08);
-    }
-    .store-info {
-      min-width: 0;
+      border: 1px solid #EAE4F0;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 3px 10px rgba(35, 25, 45, 0.03);
     }
     .store-name {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       color: #23191D;
       margin-bottom: 4px;
     }
     .store-addr {
-      font-size: 12.5px;
+      font-size: 13px;
       color: #6E656C;
-      line-height: 1.4;
+      line-height: 1.42;
       word-break: keep-all;
+      margin-bottom: 12px;
     }
-    .map-btn {
-      flex-shrink: 0;
-      background: #03C75A;
-      color: #FFFFFF;
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 8px 13px;
+    .store-actions {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 8px;
+    }
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 40px;
       border-radius: 10px;
-      white-space: nowrap;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.12s ease;
+    }
+    .act-btn:active { transform: scale(0.98); }
+    .act-book {
+      background: #FF1E8E;
+      color: #FFFFFF;
+    }
+    .act-map {
+      background: #EBFBEE;
+      color: #039647;
+      border: 1px solid #C3F0D1;
     }
 
     /* CONSULT SECTION */
@@ -147,9 +149,7 @@
       padding-bottom: 34px;
       text-align: center;
     }
-    .kakao-direct-wrap {
-      padding: 6px 20px 0;
-    }
+    .kakao-direct-wrap { padding: 6px 20px 0; }
     .kakao-btn {
       display: inline-flex;
       align-items: center;
@@ -165,10 +165,6 @@
       border-radius: 14px;
       text-decoration: none;
       box-shadow: 0 6px 16px rgba(25, 25, 25, 0.08);
-      transition: transform 0.15s ease;
-    }
-    .kakao-btn:active {
-      transform: scale(0.985);
     }
     .kakao-url-text {
       display: inline-block;
@@ -179,7 +175,7 @@
       text-decoration: underline;
     }
 
-    /* STICKY BOTTOM ACTION BAR */
+    /* STICKY BOTTOM BAR */
     .sticky-bar {
       position: fixed;
       left: 50%;
@@ -206,22 +202,97 @@
       font-size: 15px;
       font-weight: 800;
       text-decoration: none;
-      transition: transform 0.12s ease;
+      border: none;
+      cursor: pointer;
     }
-    .sb-btn:active { transform: scale(0.98); }
-    .sb-kakao {
-      background: #FEE500;
-      color: #191919;
+    .sb-kakao { background: #FEE500; color: #191919; }
+    .sb-reserve { background: #FF1E8E; color: #FFFFFF; }
+
+    /* NAVER BOOKING STORE PICKER MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 15, 22, 0.56);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 999;
+      padding: 0;
     }
-    .sb-reserve {
-      background: #FF1E8E;
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      background: #FFFFFF;
+      border-radius: 24px 24px 0 0;
+      padding: 24px 20px calc(26px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.22);
+      animation: slideUp 0.2s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .modal-head h2 { font-size: 19px; font-weight: 900; color: #1D1D1F; }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #F2F3F7;
+      font-size: 18px;
+      font-weight: 700;
+      color: #555C66;
+      cursor: pointer;
+    }
+    .modal-sub {
+      font-size: 13.5px;
+      color: #6E656C;
+      margin-bottom: 16px;
+    }
+    .modal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modal-store-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #EFEAF3;
+      background: #FAF8FC;
+      text-decoration: none;
+      color: #23191D;
+    }
+    .modal-store-link:hover { border-color: #FF1E8E; background: #FFF7FB; }
+    .ms-name { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+    .ms-addr { font-size: 12px; color: #756B73; }
+    .ms-go {
+      flex-shrink: 0;
+      background: #03C75A;
       color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 13px;
+      border-radius: 10px;
+      white-space: nowrap;
     }
 
     @media (min-width: 600px) {
       .post-header { padding: 28px 32px 22px; }
       .post-title { font-size: 22px; }
-      .store-list-wrap { padding: 8px 32px 26px; }
+      .store-list-wrap { padding: 8px 32px 28px; }
+      .modal-backdrop { align-items: center; padding: 20px; }
+      .modal-sheet { border-radius: 24px; }
     }
   </style>
 </head>
@@ -238,62 +309,69 @@
       </div>
     </header>
 
-    <!-- MAIN DETAIL IMAGE (시안 A 사은품 6종 최종본) -->
+    <!-- MAIN DETAIL IMAGE -->
     <img class="img-block" src="./main_promo.jpg" alt="LG유플러스 키즈무너에디션3 동탄맘들모여라 특별 행사 혜택 안내" />
 
-    <!-- CLICKABLE RESERVATION CTA -->
+    <!-- CLICKABLE RESERVATION CTA (OPENS NAVER BOOKING STORE PICKER) -->
     <section class="cta-section">
-      <a class="cta-link" href="https://www.uplusevent.co.kr/visit?utm_campaign=o26segmkt03pfm&utm_source=naver_cafe&utm_medium=2612_dongtanmom_kidsphone3" target="_blank" rel="noopener noreferrer">
+      <button type="button" class="cta-btn-img" onclick="openBookingModal()">
         <img class="img-block" src="./cta_reserve.jpg" alt="매장 방문 예약하러 가기" />
-      </a>
+      </button>
     </section>
 
-    <!-- STORE HEADER & INTERACTIVE MAP LIST -->
+    <!-- STORE HEADER & INTERACTIVE BOOKING + MAP CARDS -->
     <img class="img-block" src="./store_header.jpg" alt="매장 문의하기" />
-    <section class="store-list-wrap" aria-label="동탄 참여 매장 안내">
+    <section id="stores" class="store-list-wrap" aria-label="동탄 참여 매장 안내">
       <div class="store-grid">
-        <a class="store-card" href="https://map.naver.com/p/search/LG%EC%9C%A0%ED%94%8C%EB%9F%AC%EC%8A%A4%20%EC%98%A4%EC%82%B0%EB%8F%99%20%EB%8F%99%ED%83%84%EC%97%AD%EC%A0%90" target="_blank" rel="noopener noreferrer">
-          <div class="store-info">
-            <div class="store-name">📍 LG유플러스 오산동 동탄역점</div>
-            <div class="store-addr">경기도 화성시 동탄구 동탄역로 150 롯데캐슬아파트상가 B동 1층</div>
+        <div class="store-card">
+          <div class="store-name">📍 LG유플러스 오산동 동탄역점</div>
+          <div class="store-addr">경기도 화성시 동탄구 동탄역로 150 롯데캐슬아파트상가 B동 1층</div>
+          <div class="store-actions">
+            <a class="act-btn act-book" data-ev="naver_booking" data-target="LG유플러스 오산동 동탄역점" href="https://booking.naver.com/booking/6/bizes/1276573" target="_blank" rel="noopener noreferrer">네이버 예약하기</a>
+            <a class="act-btn act-map" data-ev="naver_map" data-target="LG유플러스 오산동 동탄역점" href="https://map.naver.com/p/entry/place/1526132422" target="_blank" rel="noopener noreferrer">네이버 지도</a>
           </div>
-          <span class="map-btn">네이버 지도</span>
-        </a>
-        <a class="store-card" href="https://map.naver.com/p/search/LG%EC%9C%A0%ED%94%8C%EB%9F%AC%EC%8A%A4%20%EB%B0%98%EC%86%A1%EB%8F%99%20%EB%8F%99%ED%83%84%EB%B6%81%EA%B4%91%EC%9E%A5%EC%A0%90" target="_blank" rel="noopener noreferrer">
-          <div class="store-info">
-            <div class="store-name">📍 LG유플러스 반송동 동탄북광장점</div>
-            <div class="store-addr">경기도 화성시 동탄구 동탄중심상가2길 2 1층 (반송동, 아인슈타워)</div>
+        </div>
+
+        <div class="store-card">
+          <div class="store-name">📍 LG유플러스 반송동 동탄북광장점</div>
+          <div class="store-addr">경기도 화성시 동탄구 동탄중심상가2길 2 1층 (반송동, 아인슈타워)</div>
+          <div class="store-actions">
+            <a class="act-btn act-book" data-ev="naver_booking" data-target="LG유플러스 반송동 동탄북광장점" href="https://booking.naver.com/booking/6/bizes/1083261" target="_blank" rel="noopener noreferrer">네이버 예약하기</a>
+            <a class="act-btn act-map" data-ev="naver_map" data-target="LG유플러스 반송동 동탄북광장점" href="https://map.naver.com/p/entry/place/1508973940" target="_blank" rel="noopener noreferrer">네이버 지도</a>
           </div>
-          <span class="map-btn">네이버 지도</span>
-        </a>
-        <a class="store-card" href="https://map.naver.com/p/search/LG%EC%9C%A0%ED%94%8C%EB%9F%AC%EC%8A%A4%20%EC%98%81%EC%B2%9C%EB%8F%99%20%EB%8F%99%ED%83%842%EC%8B%A0%EB%8F%84%EC%8B%9C%EC%A0%90" target="_blank" rel="noopener noreferrer">
-          <div class="store-info">
-            <div class="store-name">📍 LG유플러스 영천동 동탄2신도시점</div>
-            <div class="store-addr">경기도 화성시 동탄구 동탄순환대로 693 대성메디컬프라자 108호</div>
+        </div>
+
+        <div class="store-card">
+          <div class="store-name">📍 LG유플러스 영천동 동탄2신도시점</div>
+          <div class="store-addr">경기도 화성시 동탄구 동탄순환대로 693 대성메디컬프라자 108호</div>
+          <div class="store-actions">
+            <a class="act-btn act-book" data-ev="naver_booking" data-target="LG유플러스 영천동 동탄2신도시점" href="https://booking.naver.com/booking/5/bizes/1258040" target="_blank" rel="noopener noreferrer">네이버 예약하기</a>
+            <a class="act-btn act-map" data-ev="naver_map" data-target="LG유플러스 영천동 동탄2신도시점" href="https://map.naver.com/p/entry/place/1181135834" target="_blank" rel="noopener noreferrer">네이버 지도</a>
           </div>
-          <span class="map-btn">네이버 지도</span>
-        </a>
-        <a class="store-card" href="https://map.naver.com/p/search/LG%EC%9C%A0%ED%94%8C%EB%9F%AC%EC%8A%A4%20%EB%B0%98%EC%86%A1%EB%8F%99%20%EB%82%98%EB%A3%A8%EB%A7%88%EC%9D%84%EC%A0%90" target="_blank" rel="noopener noreferrer">
-          <div class="store-info">
-            <div class="store-name">📍 LG유플러스 반송동 나루마을점</div>
-            <div class="store-addr">경기도 화성시 동탄구 동탄솔빛로 58 1층 LG유플러스</div>
+        </div>
+
+        <div class="store-card">
+          <div class="store-name">📍 LG유플러스 반송동 나루마을점</div>
+          <div class="store-addr">경기도 화성시 동탄구 동탄솔빛로 58 1층 LG유플러스</div>
+          <div class="store-actions">
+            <a class="act-btn act-book" data-ev="naver_booking" data-target="LG유플러스 반송동 나루마을점" href="https://booking.naver.com/booking/6/bizes/1379264" target="_blank" rel="noopener noreferrer">네이버 예약하기</a>
+            <a class="act-btn act-map" data-ev="naver_map" data-target="LG유플러스 반송동 나루마을점" href="https://map.naver.com/p/entry/place/1927655487" target="_blank" rel="noopener noreferrer">네이버 지도</a>
           </div>
-          <span class="map-btn">네이버 지도</span>
-        </a>
+        </div>
       </div>
     </section>
 
     <!-- CONSULTATION QR & DIRECT KAKAO BUTTON -->
     <section class="consult-wrap">
-      <a href="https://open.kakao.com/o/sEJdcB3i" target="_blank" rel="noopener noreferrer" style="display:block;">
+      <a data-ev="kakao_click" data-target="하단 QR 이미지" href="https://open.kakao.com/o/sEJdcB3i" target="_blank" rel="noopener noreferrer" style="display:block;">
         <img class="img-block" src="./consult_qr.jpg" alt="상담 신청하기 카카오톡 QR코드" />
       </a>
       <div class="kakao-direct-wrap">
-        <a class="kakao-btn" href="https://open.kakao.com/o/sEJdcB3i" target="_blank" rel="noopener noreferrer">
+        <a class="kakao-btn" data-ev="kakao_click" data-target="카카오톡 입장하기 버튼" href="https://open.kakao.com/o/sEJdcB3i" target="_blank" rel="noopener noreferrer">
           💬 카카오톡으로 바로 상담하기
         </a>
         <div>
-          <a class="kakao-url-text" href="https://open.kakao.com/o/sEJdcB3i" target="_blank" rel="noopener noreferrer">
+          <a class="kakao-url-text" data-ev="kakao_click" data-target="카카오톡 텍스트 링크" href="https://open.kakao.com/o/sEJdcB3i" target="_blank" rel="noopener noreferrer">
             🔗 https://open.kakao.com/o/sEJdcB3i
           </a>
         </div>
@@ -303,8 +381,116 @@
 
   <!-- STICKY BOTTOM BAR -->
   <nav class="sticky-bar" aria-label="빠른 신청 및 상담">
-    <a class="sb-btn sb-kakao" href="https://open.kakao.com/o/sEJdcB3i" target="_blank" rel="noopener noreferrer">카톡 1:1 상담</a>
-    <a class="sb-btn sb-reserve" href="https://www.uplusevent.co.kr/visit?utm_campaign=o26segmkt03pfm&utm_source=naver_cafe&utm_medium=2612_dongtanmom_kidsphone3" target="_blank" rel="noopener noreferrer">매장 방문 예약하기 &gt;</a>
+    <a class="sb-btn sb-kakao" data-ev="kakao_click" data-target="하단고정 카톡상담" href="https://open.kakao.com/o/sEJdcB3i" target="_blank" rel="noopener noreferrer">카톡 1:1 상담</a>
+    <button type="button" class="sb-btn sb-reserve" onclick="openBookingModal()">네이버 방문 예약하기 &gt;</button>
   </nav>
+
+  <!-- NAVER BOOKING STORE PICKER MODAL -->
+  <div id="bookingModal" class="modal-backdrop" onclick="if(event.target===this) closeBookingModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>네이버 방문 예약 매장 선택</h2>
+        <button type="button" class="modal-close" onclick="closeBookingModal()" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-sub">가까운 동탄 매장을 선택하시면 네이버 예약 페이지로 바로 연결됩니다.</div>
+      <div class="modal-list">
+        <a class="modal-store-link" data-ev="naver_booking" data-target="LG유플러스 오산동 동탄역점" href="https://booking.naver.com/booking/6/bizes/1276573" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="ms-name">오산동 동탄역점</div>
+            <div class="ms-addr">동탄역로 150 롯데캐슬아파트상가 B동 1층</div>
+          </div>
+          <span class="ms-go">네이버 예약 &gt;</span>
+        </a>
+        <a class="modal-store-link" data-ev="naver_booking" data-target="LG유플러스 반송동 동탄북광장점" href="https://booking.naver.com/booking/6/bizes/1083261" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="ms-name">반송동 동탄북광장점</div>
+            <div class="ms-addr">동탄중심상가2길 2 1층 (아인슈타워)</div>
+          </div>
+          <span class="ms-go">네이버 예약 &gt;</span>
+        </a>
+        <a class="modal-store-link" data-ev="naver_booking" data-target="LG유플러스 영천동 동탄2신도시점" href="https://booking.naver.com/booking/5/bizes/1258040" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="ms-name">영천동 동탄2신도시점</div>
+            <div class="ms-addr">동탄순환대로 693 대성메디컬프라자 108호</div>
+          </div>
+          <span class="ms-go">네이버 예약 &gt;</span>
+        </a>
+        <a class="modal-store-link" data-ev="naver_booking" data-target="LG유플러스 반송동 나루마을점" href="https://booking.naver.com/booking/6/bizes/1379264" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="ms-name">반송동 나루마을점</div>
+            <div class="ms-addr">동탄솔빛로 58 1층 LG유플러스</div>
+          </div>
+          <span class="ms-go">네이버 예약 &gt;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TRACK_API_URL = "__TRACK_API_URL__";
+
+    function getVisitorId() {
+      try {
+        let vid = localStorage.getItem('dt_kids3_vid');
+        if (!vid) {
+          vid = 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9);
+          localStorage.setItem('dt_kids3_vid', vid);
+        }
+        return vid;
+      } catch (_) {
+        return 'v_' + Math.random().toString(36).slice(2, 10);
+      }
+    }
+
+    function getDeviceType() {
+      return /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'mobile' : 'pc';
+    }
+
+    function getRefLabel() {
+      const r = (document.referrer || '').toLowerCase();
+      if (!r) return '직접 접속 / 앱 배너';
+      if (r.includes('cafe.naver.com')) return '네이버 카페';
+      if (r.includes('naver.com')) return '네이버';
+      if (r.includes('kakao')) return '카카오톡';
+      try { return new URL(document.referrer).hostname; } catch (_) { return '기타'; }
+    }
+
+    function trackEvent(ev, target) {
+      if (!TRACK_API_URL || TRACK_API_URL.startsWith('__')) return;
+      const qs = new URLSearchParams({
+        action: 'track',
+        event: ev,
+        target: target || '',
+        device: getDeviceType(),
+        ref: getRefLabel(),
+        vid: getVisitorId(),
+        _t: Date.now()
+      }).toString();
+      const url = `${TRACK_API_URL}?${qs}`;
+      try {
+        fetch(url, { mode: 'no-cors', keepalive: true }).catch(() => {});
+      } catch (_) {
+        const img = new Image();
+        img.src = url;
+      }
+    }
+
+    function openBookingModal() {
+      document.getElementById('bookingModal').classList.add('open');
+    }
+    function closeBookingModal() {
+      document.getElementById('bookingModal').classList.remove('open');
+    }
+
+    // Bind click tracking to all booking / map / kakao links
+    document.querySelectorAll('a[data-ev]').forEach(a => {
+      a.addEventListener('click', () => {
+        trackEvent(a.getAttribute('data-ev'), a.getAttribute('data-target'));
+      });
+    });
+
+    // Track page view once per load
+    trackEvent('page_view', '랜딩페이지');
+  </script>
 </body>
 </html>
